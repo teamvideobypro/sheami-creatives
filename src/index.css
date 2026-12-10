@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --indigo: #4F46E5;
+    --canvas: #F4F5F7;
+    --lime: #B8FF01;
+    --pink: #FF6B9D;
+    --cyan: #67E8F9;
+    --coral: #FF5733;
+    --yellow: #FDE047;
+    --ink: #111111;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F4F5F7;
+    color: #111111;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Anton', Impact, sans-serif;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Subtle architectural grid background for Hero */
+.bg-arch-grid {
+  background-color: #4F46E5;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Floating sticker sine-wave levitation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 3deg));
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(8px) rotate(calc(var(--rot, 0deg) - 3deg));
+  }
+}
+
+.animate-float-1 {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+.animate-float-2 {
+  animation: floatReverse 6.1s ease-in-out infinite;
+}
+.animate-float-3 {
+  animation: floatSlow 4.7s ease-in-out infinite 0.6s;
+}
+.animate-float-4 {
+  animation: floatReverse 5.8s ease-in-out infinite 0.3s;
+}
+.animate-float-5 {
+  animation: floatSlow 6.4s ease-in-out infinite 1s;
+}
+
+/* Marquee infinite horizontal scroll */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Slow spin for gear / starburst badges */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+/* Scroll reveal spring animation (Framer-style ease-out + subtle scale) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    transform: none;
+    transition: opacity 0.25s ease-out;
+  }
+  .animate-float-1,
+  .animate-float-2,
+  .animate-float-3,
+  .animate-float-4,
+  .animate-float-5,
+  .animate-spin-slow,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* Neo-brutalist tactile button & card helpers */
+.brutal-border {
+  border: 2px solid #111111;
+}
+
+.brutal-shadow {
+  box-shadow: 4px 4px 0px #111111;
+}
+
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0px #111111;
+}
