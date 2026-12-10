@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#F4F5F7] text-[#111111] border-t-2 border-[#111111] pt-14 pb-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#111111]/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-12 border-b border-[#111111]/15">
           {/* Col 1: Brand & Email */}
           <div>
             <div className="font-display text-3xl tracking-wide text-[#111111] mb-3">
@@ -50,23 +50,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Selected Work */}
-          <div>
-            <h3 className="text-xs font-extrabold tracking-[0.18em] uppercase text-[#111111]/50 mb-4">
-              Selected Work
-            </h3>
-            <ul className="space-y-2.5 text-sm font-semibold">
-              {['Vorden', 'Noctra', 'Aurel', 'Montra', 'Arden', 'Lumen'].map((item) => (
-                <li key={item}>
-                  <a href="#work" className="hover:text-[#4F46E5] transition-colors">
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Socials */}
+          {/* Col 3: Socials */}
           <div>
             <h3 className="text-xs font-extrabold tracking-[0.18em] uppercase text-[#111111]/50 mb-4">
               Socials
